@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5b1539">
+<title>إلك وحدك ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+:root {
+  --pink:#f5a6c8;
+  --light:#ffe3ef;
+  --dark:#3b102b;
+  --wine:#681b43;
+  --white:#fff8fc;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  min-height:100vh;
+  font-family:'Cairo',sans-serif;
+  color:var(--white);
+  text-align:center;
+  background:
+    radial-gradient(circle at top,#a33c70 0%,transparent 45%),
+    linear-gradient(145deg,#321026,#711d49,#a83c70);
+  overflow-x:hidden;
+  padding-bottom:125px;
+}
+
+.heart {
+  position:fixed;
+  bottom:-40px;
+  color:#ffc1db;
+  opacity:.65;
+  pointer-events:none;
+  animation:floatUp linear infinite;
+  z-index:0;
+}
+
+@keyframes floatUp {
+  from { transform:translateY(0) rotate(0deg); opacity:0; }
+  15% { opacity:.7; }
+  to { transform:translateY(-110vh) rotate(360deg); opacity:0; }
+}
+
+header {
+  padding:55px 18px 20px;
+  position:relative;
+  z-index:1;
+}
+
+h1 {
+  font-size:clamp(32px,7vw,52px);
+  color:#ffe2ef;
+  text-shadow:0 0 18px #ffc1df;
+  margin:5px 0 15px;
+}
+
+.subtitle {
+  font-size:17px;
+  line-height:2;
+  color:#ffe3ef;
+}
+
+.page {
+  display:none;
+  position:relative;
+  z-index:1;
+  max-width:850px;
+  margin:20px auto;
+  padding:20px;
+  animation:appear .65s ease;
+}
+
+.page.active {
+  display:block;
+}
+
+@keyframes appear {
+  from { opacity:0; transform:translateY(18px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.card {
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,220,240,.45);
+  border-radius:28px;
+  padding:30px 22px;
+  margin:20px auto;
+  box-shadow:0 10px 35px rgba(0,0,0,.16);
+  backdrop-filter:blur(10px);
+}
+
+.card h2 {
+  color:#ffe0ee;
+  font-size:27px;
+}
+
+.card p {
+  font-size:18px;
+  line-height:2.2;
+}
+
+button {
+  border:0;
+  border-radius:40px;
+  padding:13px 28px;
+  margin:8px;
+  font-family:inherit;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.25s;
+}
+
+button:active {
+  transform:scale(.95);
+}
+
+.main-btn {
+  background:linear-gradient(135deg,#ffe7f1,#f5a6c8);
+  color:#651a42;
+  box-shadow:0 5px 20px #25091b55;
+}
+
+.main-btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 8px 25px #f5a6c866;
+}
+
+.nav {
+  margin-top:25px;
+}
+
+.back-btn {
+  background:rgba(255,255,255,.16);
+  color:white;
+  border:1px solid #ffffff55;
+}
+
+.photo-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  margin-top:20px;
+}
+
+.photo-grid img {
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  border-radius:20px;
+  border:2px solid #ffd5e8;
+  cursor:pointer;
+  transition:.3s;
+  background:#6c294d;
+}
+
+.photo-grid img:hover {
+  transform:scale(1.025);
+}
+
+.photo-note {
+  font-size:13px !important;
+  color:#ffe0ed;
+}
+
+#viewer {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.92);
+  z-index:20;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+
+#viewer img {
+  max-width:95%;
+  max-height:85vh;
+  object-fit:contain;
+  border-radius:15px;
+}
+
+#viewer button {
+  position:absolute;
+  top:15px;
+  left:15px;
+  background:white;
+  color:#551638;
+}
+
+.reason {
+  background:#ffffff13;
+  border:1px solid #ffffff35;
+  padding:15px;
+  border-radius:18px;
+  margin:12px 0;
+  font-size:18px;
+}
+
+.date-number {
+  font-size:clamp(32px,8vw,55px);
+  font-weight:800;
+  color:#ffd7e9;
+  text-shadow:0 0 18px #ff9ec8;
+  direction:ltr;
+}
+
+.date-label {
+  color:#ffe4ef;
+  font-size:16px;
+}
+
+.gift {
+  font-size:75px;
+  animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-12px); }
+}
+
+/* Music player */
+
+.music-player {
+  position:fixed;
+  bottom:12px;
+  left:3%;
+  width:94%;
+  max-width:650px;
+  z-index:10;
+  margin:auto;
+  right:3%;
+  background:rgba(43,8,29,.94);
+  border:1px solid #f5a6c8aa;
+  border-radius:25px;
+  padding:13px 15px;
+  box-shadow:0 5px 25px #17051588;
+  backdrop-filter:blur(12px);
+}
+
+.song-title {
+  font-weight:700;
+  font-size:15px;
+  color:#ffe2ef;
+  margin-bottom:9px;
+}
+
+.music-controls {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:20px;
+}
+
+.music-controls button {
+  margin:0;
+  padding:8px;
+  width:40px;
+  height:40px;
+  background:#ffffff18;
+  color:white;
+  font-size:17px;
+}
+
+.music-controls .play-button {
+  width:52px;
+  height:52px;
+  border:2px solid #f5a6c8;
+  background:#8d315d;
+  font-size:21px;
+}
+
+.progress-row {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:8px;
+  direction:ltr;
+}
+
+.progress-row span {
+  font-size:11px;
+  color:#ffe4ef;
+  min-width:35px;
+}
+
+input[type="range"] {
+  flex:1;
+  accent-color:#f5a6c8;
+  cursor:pointer;
+  min-width:0;
+}
+
+.wave {
+  display:flex;
+  gap:3px;
+  align-items:center;
+  justify-content:center;
+  height:22px;
+  margin-top:6px;
+}
+
+.wave i {
+  display:block;
+  width:4px;
+  height:8px;
+  border-radius:5px;
+  background:#f5a6c8;
+}
+
+.wave.playing i {
+  animation:wave .6s ease-in-out infinite alternate;
+}
+
+.wave i:nth-child(2n) { animation-delay:.15s; }
+.wave i:nth-child(3n) { animation-delay:.3s; }
+
+@keyframes wave {
+  from { height:5px; }
+  to { height:20px; }
+}
+
+/* Final video page */
+
+.video-frame {
+  border:3px solid #f5a6c8;
+  border-radius:25px;
+  padding:7px;
+  overflow:hidden;
+  box-shadow:0 0 25px #f5a6c877;
+  margin:25px auto;
+  background:#210b19;
+}
+
+.video-frame video {
+  width:100%;
+  display:block;
+  border-radius:18px;
+  max-height:500px;
+  background:#210b19;
+}
+
+.video-heart {
+  font-size:35px;
+  margin:15px;
+  animation:bounce 1.5s infinite;
+}
+
+.video-caption {
+  color:#ffe0ee;
+  font-size:17px;
+  line-height:2.2;
+}
+
+@media(max-width:500px) {
+  header { padding-top:35px; }
+  .page { padding:12px; }
+  .card { padding:24px 16px; }
+  .photo-grid img { height:160px; }
+  .music-player { padding:10px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>❤️ إلك وحدك</h1>
+  <div class="subtitle">
+    يمكن ما تكون كل الأيام مثالية، بس وجودك إلو معنى حلو بقلبي... ❤️
+  </div>
+</header>
+
+<!-- الصفحة الأولى -->
+<section class="page active" id="page0">
+  <div class="card">
+    <h2>في شي صغير بدي قلك ياه...</h2>
+    <p>
+      عملتلك هالموقع من قلبي، وكل تفصيل فيه إلو معنى.
+      <br>
+      لأنك شخص مميز، وبتستاهل كل الحب.
+    </p>
+  </div>
+  <button class="main-btn" onclick="goToPage(1)">ابدأ ❤️</button>
+</section>
+
+<!-- الصفحة الثانية -->
+<section class="page" id="page1">
+  <div class="card">
+    <h2>رسالة إلك ❤️</h2>
+    <p>
+      حبيبي،
+      <br>
+      يمكن ما بعرف دايماً عبّر عن كل اللي بقلبي،
+      بس بدي تعرف إنك شخص كتير غالي عليّي.
+      <br>
+      وجودك بحياتي بيعنيلي كتير،
+      وكل لحظة حلوة معك بتضل بذاكرتي.
+      <br>
+      بحب ضحكتك، حكيك، تفاصيلك الصغيرة،
+      وحتى الأشياء العادية بتصير أحلى لما تكون معي.
+      <br>
+      بتمنى نضل سوا ونصنع ذكريات أحلى وأحلى.
+      <br>
+      بحبك قد الدنيا كلها. ❤️
+    </p>
+  </div>
+  <div class="nav">
+    <button class="back-btn" onclick="goToPage(0)">رجوع</button>
+    <button class="main-btn" onclick="goToPage(2)">التالي ❤️</button>
+  </div>
+</section>
+
+<!-- الصفحة الثالثة -->
+<section class="page" id="page2">
+  <div class="card">
+    <h2>ذكرياتنا 📸</h2>
+    <p>كل صورة إلها حكاية، وكل حكاية إلها مكان بقلبي.</p>
+
+    <div class="photo-grid">
+      <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=700" alt="Our memories" onclick="openPhoto(this)">
+      <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=700" alt="Beautiful moments" onclick="openPhoto(this)">
+      <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=700" alt="Our memories" onclick="openPhoto(this)">
+      <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=700" alt="Love" onclick="openPhoto(this)">
+    </div>
+    <p class="photo-note">اضغط على الصورة لتكبيرها ❤️</p>
+  </div>
+  <div class="nav">
+    <button class="back-btn" onclick="goToPage(1)">رجوع</button>
+    <button class="main-btn" onclick="goToPage(3)">التالي ❤️</button>
+  </div>
+</section>
+
+<!-- تكبير الصور -->
+<div id="viewer" onclick="closePhoto()">
+  <button onclick="closePhoto()">✕</button>
+  <img id="largePhoto" src="" alt="Photo">
+</div>
+
+<!-- الصفحة الرابعة -->
+<section class="page" id="page3">
+  <div class="card">
+    <h2>أسباب بتخليني أحبك ❤️</h2>
+
+    <div class="reason">💕 لأنك بتعرف كيف تفرّح قلبي.</div>
+    <div class="reason">💕 لأن ضحكتك لحالها بتغيّر يومي.</div>
+    <div class="reason">💕 لأن وجودك بيعطيني شعور حلو.</div>
+    <div class="reason">💕 لأنك إنت، بكل تفاصيلك.</div>
+    <div class="reason">💕 لأن كل يوم معك إلو معنى.</div>
+    <div class="reason">💕 ولأن الأسباب ما بتخلص...</div>
+  </div>
+  <div class="nav">
+    <button class="back-btn" onclick="goToPage(2)">رجوع</button>
+    <button class="main-btn" onclick="goToPage(4)">التالي ❤️</button>
+  </div>
+</section>
+
+<!-- الصفحة الخامسة -->
+<section class="page" id="page4">
+  <div class="card">
+    <h2>من يوم بلّشت حكايتنا ❤️</h2>
+    <p>10 / 12 / 2021</p>
+    <p>كل يوم بيمرّ هو ذكرى جديدة من حكايتنا.</p>
+
+    <div class="date-number" id="daysTogether">0</div>
+    <div class="date-label">يوم من الحكاية ❤️</div>
+
+    <p>
+      وهيدي مجرد بداية...
+      <br>
+      ولسّا في كتير أيام حلوة نعيشها سوا.
+    </p>
+  </div>
+  <div class="nav">
+    <button class="back-btn" onclick="goToPage(3)">رجوع</button>
+    <button class="main-btn" onclick="goToPage(5)">آخر مفاجأة ❤️</button>
+  </div>
+</section>
+
+<!-- الصفحة السادسة -->
+<section class="page" id="page5">
+  <div class="card">
+    <div class="gift">🎁</div>
+    <h2>وآخر شي...</h2>
+    <p>
+      بدي قلك إنك من أحلى الأشياء اللي صارت بحياتي.
+      <br>
+      مهما كتبت ومهما حكيت، ما رح يكفّي عبّر عن اللي بقلبي.
+      <br>
+      بحبك، وإلك وحدك هالموقع وكل هالحب. ❤️
+    </p>
+    <h2>بحبك كتير ❤️</h2>
+  </div>
+
+  <button class="back-btn" onclick="goToPage(4)">رجوع</button>
+  <button class="main-btn" onclick="goToPage(6)">
+    شوفي آخر مفاجأة ❤️
+  </button>
+</section>
+
+<!-- الصفحة السابعة والأخيرة: الفيديو -->
+<section class="page" id="page6">
+  <div class="card">
+
+    <div class="video-heart">💕 🎬 💕</div>
+
+    <h2>وخلّينا نضل سوا... ❤️</h2>
+
+    <p class="video-caption">
+      يمكن أجمل شي بالحياة إنو نلاقي شخص
+      نحب نشاركه كل لحظاتنا.
+      <br>
+      وإن شاء الله كل أيامنا الجاية تكون أحلى.
+      <br>
+      هالفيديو إلك... ❤️
+    </p>
+
+    <div class="video-frame">
+      <video
+        id="coupleVideo"
+        controls
+        playsinline
+        preload="metadata"
+        poster=""
+      >
+        <source src="couple-video.mp4" type="video/mp4">
+        المتصفح لا يدعم تشغيل الفيديو.
+      </video>
+    </div>
+
+    <h2>إلك وحدك... ❤️</h2>
+
+    <p class="video-caption">
+      وإلى كل اللحظات الحلوة اللي بعدا ناطرتنا. 💗
+    </p>
+
+  </div>
+
+  <button class="back-btn" onclick="goToPage(5)">
+    رجوع
+  </button>
+
+  <button class="main-btn" onclick="restartWebsite()">
+    إعادة من البداية ❤️
+  </button>
+</section>
+
+<!-- مشغل الأغنية -->
+<div class="music-player">
+
+  <div class="song-title">
+    ❤️ TUL8TE – Enta Habeeby ♫
+  </div>
+
+  <div class="music-controls">
+    
+<button onclick="skipSong(10)" aria-label="تقديم 10 ثواني">⏭</button>
+    <button class="play-button" id="playBtn"
+      onclick="toggleMusic()" aria-label="تشغيل">
+      ▶️
+    </button>
+<button onclick="skipSong(-10)" aria-label="رجوع 10 ثواني">⏮</button>
+    
+  </div>
+
+  <div class="wave" id="wave">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+
+  <div class="progress-row">
+    <span id="currentTime">0:00</span>
+    <input type="range" id="progress" min="0" max="100" value="0">
+    <span id="duration">0:00</span>
+  </div>
+
+</div>
+
+<audio id="song" preload="metadata">
+  <source src="./song.m4a" type="audio/mp4">
+</audio>
+
+<script>
+
+let currentPage = 0;
+
+function goToPage(number) {
+
+  const pages = document.querySelectorAll(".page");
+
+  pages.forEach(page => page.classList.remove("active"));
+
+  const selectedPage = document.getElementById("page" + number);
+
+  if (selectedPage) {
+
+    selectedPage.classList.add("active");
+
+    currentPage = number;
+
+    window.scrollTo({
+      top:0,
+      behavior:"smooth"
+    });
+
+  }
+
+}
+
+function restartWebsite() {
+
+  const song = document.getElementById("song");
+  const video = document.getElementById("coupleVideo");
+
+  song.pause();
+  song.currentTime = 0;
+
+  video.pause();
+  video.currentTime = 0;
+
+  updatePlayButton();
+
+  goToPage(0);
+
+}
+
+function openPhoto(image) {
+
+  const viewer = document.getElementById("viewer");
+  const largePhoto = document.getElementById("largePhoto");
+
+  largePhoto.src = image.src;
+
+  viewer.style.display = "flex";
+
+}
+
+function closePhoto() {
+
+  document.getElementById("viewer").style.display = "none";
+
+}
+
+/* Music player */
+
+const song = document.getElementById("song");
+const playBtn = document.getElementById("playBtn");
+const progress = document.getElementById("progress");
+const currentTimeText = document.getElementById("currentTime");
+const durationText = document.getElementById("duration");
+const wave = document.getElementById("wave");
+
+function formatTime(seconds) {
+
+  if (!Number.isFinite(seconds)) return "0:00";
+
+  const minutes = Math.floor(seconds / 60);
+
+  const remaining = Math.floor(seconds % 60);
+
+  return minutes + ":" + String(remaining).padStart(2, "0");
+
+}
+
+function updatePlayButton() {
+
+  if (song.paused) {
+
+    playBtn.textContent = "▶️";
+
+    wave.classList.remove("playing");
+
+  } else {
+
+    playBtn.textContent = "Ⅱ";
+
+    wave.classList.add("playing");
+
+  }
+
+}
+
+async function toggleMusic() {
+
+  if (song.paused) {
+
+    try {
+
+      await song.play();
+
+    } catch (error) {
+
+      alert("ما قدرنا نشغّل الأغنية. تأكدي إن ملف song.m4a موجود بنفس مجلد الموقع.");
+
+    }
+
+  } else {
+
+    song.pause();
+
+  }
+
+  updatePlayButton();
+
+}
+
+function skipSong(seconds) {
+
+  if (!Number.isFinite(song.duration)) return;
+
+  song.currentTime = Math.max(
+    0,
+    Math.min(song.duration, song.currentTime + seconds)
+  );
+
+}
+
+song.addEventListener("loadedmetadata", function() {
+
+  durationText.textContent = formatTime(song.duration);
+
+});
+
+song.addEventListener("timeupdate", function() {
+
+  currentTimeText.textContent = formatTime(song.currentTime);
+
+  if (Number.isFinite(song.duration) && song.duration > 0) {
+
+    progress.value = (song.currentTime / song.duration) * 100;
+
+  }
+
+});
+
+progress.addEventListener("input", function() {
+
+  if (Number.isFinite(song.duration) && song.duration > 0) {
+
+    song.currentTime = (progress.value / 100) * song.duration;
+
+  }
+
+});
+
+song.addEventListener("play", updatePlayButton);
+song.addEventListener("pause", updatePlayButton);
+song.addEventListener("ended", updatePlayButton);
+
+song.addEventListener("error", function() {
+
+  console.error("Audio file could not be loaded. Check song.m4a.");
+
+});
+
+/* Video */
+
+const coupleVideo = document.getElementById("coupleVideo");
+
+coupleVideo.addEventListener("error", function() {
+
+  console.error("Video file could not be loaded. Check couple-video.mp4.");
+
+});
+
+/* عداد الأيام */
+
+function updateDays() {
+
+  const startDate = new Date(2021, 11, 10);
+
+  const today = new Date();
+
+  startDate.setHours(0, 0, 0, 0);
+
+  today.setHours(0, 0, 0, 0);
+
+  const difference = Math.floor(
+    (today - startDate) / (1000 * 60 * 60 * 24)
+  );
+
+  document.getElementById("daysTogether").textContent =
+    Math.max(0, difference).toLocaleString("en-US");
+
+}
+
+updateDays();
+
+/* قلوب متحركة */
+
+function createHeart() {
+
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+
+  heart.textContent = "♥️";
+
+  heart.style.left = Math.random() * 100 + "vw";
+
+  heart.style.fontSize = (15 + Math.random() * 25) + "px";
+
+  heart.style.animationDuration = (6 + Math.random() * 7) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 14000);
+
+}
+
+setInterval(createHeart, 700);
+
+</script>
+
+</body>
+</html>
